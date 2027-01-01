@@ -21,5 +21,8 @@ iOS 没有公开接口允许 App 替换系统通话录音提示音文件。
 生成提示音（电脑上）：
     python3 tools/make_beep.py --freq 880 --seconds 0.4 --out beep.wav
 
+## 设备支持
+iPhone/iPad、Mac、Apple Watch 都能用，AirPods 当播放/收音设备（不能装 App）。详见 docs/PLATFORMS.md。
+
 ## 协议
 MIT
