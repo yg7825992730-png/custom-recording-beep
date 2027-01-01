@@ -1,0 +1,14 @@
+name: Build unsigned IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 生成示例提示音
+        run: python3 tools/make_beep.py --freq 880 --seconds 0.4 --out sample-beep.wav
+      - name: 上传示例提示音
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-beep
+          path: sample-beep.wav
