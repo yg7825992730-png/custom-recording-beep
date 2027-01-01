@@ -5,10 +5,15 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 生成示例提示音
-        run: python3 tools/make_beep.py --freq 880 --seconds 0.4 --out sample-beep.wav
-      - name: 上传示例提示音
+      - name: 编译未签名 App
+        run: xcodebuild -project CustomBeep.xcodeproj -scheme CustomBeep -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: 打包 IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/CustomBeep.app Payload/
+          zip -qr CustomBeep-unsigned.ipa Payload
+      - name: 上传安装包
         uses: actions/upload-artifact@v4
         with:
-          name: sample-beep
-          path: sample-beep.wav
+          name: CustomBeep-unsigned-ipa
+          path: CustomBeep-unsigned.ipa
