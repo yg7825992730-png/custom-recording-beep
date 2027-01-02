@@ -21,8 +21,16 @@ iOS 没有公开接口允许 App 替换系统通话录音提示音文件。
 生成提示音（电脑上）：
     python3 tools/make_beep.py --freq 880 --seconds 0.4 --out beep.wav
 
-## 设备支持
-iPhone/iPad、Mac、Apple Watch 都能用，AirPods 当播放/收音设备（不能装 App）。详见 docs/PLATFORMS.md。
+## 设备与系统支持
+| 设备 | 最低系统 | 安装包 |
+|---|---|---|
+| iPhone / iPad | iOS 15+ | IPA（未签名版需 Sideloadly 签名，免费签名 7 天）|
+| Mac | macOS 12+ | Xcode 建 macOS 目标编译 .app |
+| Apple Watch | watchOS 8+ | Xcode 建 watchOS 目标，随 iPhone 安装 |
+| AirPods | — | 不能装 App，只能播放/收音，声音从 AirPods 出 |
+
+说清楚：没有「所有版本系统都能用」——太老的系统跑不了 SwiftUI；AirPods 也装不了任何 App。上面是能做到的最广范围。
+详见 docs/PLATFORMS.md，说明书见 CustomBeep产品说明书.html。
 
 ## 协议
 MIT

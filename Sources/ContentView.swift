@@ -11,7 +11,7 @@ final class Recorder: ObservableObject {
     func toggle() { isRecording ? stop() : start() }
 
     private func start() {
-        AVAudioApplication.requestRecordPermission { [weak self] granted in
+        AVAudioSession.sharedInstance().requestRecordPermission { [weak self] granted in
             guard granted, let self else { return }
             DispatchQueue.main.async {
                 let session = AVAudioSession.sharedInstance()

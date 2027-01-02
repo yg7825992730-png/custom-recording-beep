@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CustomBeep 产品说明书</title><style>
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:#f4f7fb;color:#17233b;margin:0;padding:20px}
+.wrap{max-width:980px;margin:auto}.hero{background:linear-gradient(135deg,#005eb8,#00a6a6);color:#fff;border-radius:24px;padding:32px}
+h1{font-size:40px;margin:0 0 8px}.sub{font-size:19px;opacity:.95}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 18px #0001}.big{font-size:34px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.node{background:#e8f2ff;border:2px solid #005eb8;border-radius:14px;padding:14px 16px;font-weight:700}.arr{font-size:24px;color:#005eb8}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}td,th{padding:13px;border-bottom:1px solid #e5ebf3;text-align:left}th{background:#005eb8;color:#fff}
+.warn{background:#fff3e0;border-left:8px solid #fa8c16;border-radius:14px;padding:18px}.ok{background:#e8f7ee;border-left:8px solid #1a9e54;border-radius:14px;padding:18px}
+h2{margin-top:30px}li{line-height:1.9}code{background:#eef2f7;padding:2px 6px;border-radius:6px}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>🎙️ CustomBeep</h1><div class="sub">自定义录音提示音 · 产品详细说明书 v0.1.0</div><p>把提示音换成你自己的声音。提示音还在，对方听得到，只是声音由你定。</p></div>
+<div class="grid">
+<div class="card"><div class="big">🗣️</div><h3>录自己的声音</h3><p>录一句「本次通话将录音」</p></div>
+<div class="card"><div class="big">▶️</div><h3>试听重录</h3><p>不满意马上重录</p></div>
+<div class="card"><div class="big">📤</div><h3>导出分享</h3><p>导出 m4a，存到「文件」或发给别人</p></div>
+<div class="card"><div class="big">🔔</div><h3>生成提示音</h3><p>电脑工具生成不同音调的 beep</p></div>
+</div>
+<h2>一图看懂怎么用</h2><div class="card flow"><span class="node">1 打开 App</span><span class="arr">→</span><span class="node">2 点「开始录制」</span><span class="arr">→</span><span class="node">3 说提示语</span><span class="arr">→</span><span class="node">4 点「停止录制」</span><span class="arr">→</span><span class="node">5 试听</span><span class="arr">→</span><span class="node">6 导出 / 分享</span></div>
+<h2>产品参数</h2><table><tr><th>项目</th><th>详情</th></tr>
+<tr><td>产品名</td><td>CustomBeep（自定义录音提示音）</td></tr><tr><td>版本</td><td>0.1.0</td></tr>
+<tr><td>包名</td><td>com.wilson.custombeep</td></tr><tr><td>系统要求</td><td>iOS 17 及以上</td></tr>
+<tr><td>录音格式</td><td>m4a（AAC，44100Hz，单声道，高音质）</td></tr>
+<tr><td>安装包</td><td>CustomBeep-unsigned.ipa（未签名，桌面上）</td></tr>
+<tr><td>开源地址</td><td>github.com/yg7825992730-png/custom-recording-beep</td></tr>
+<tr><td>协议</td><td>MIT，免费开源</td></tr></table>
+<h2>设备支持</h2><table><tr><th>设备</th><th>能不能用</th><th>说明</th></tr>
+<tr><td>iPhone / iPad</td><td>✅ 能装 App</td><td>录制、试听、导出</td></tr>
+<tr><td>Mac</td><td>✅ 有界面代码</td><td>需在 Xcode 里建 Mac 目标编译</td></tr>
+<tr><td>Apple Watch</td><td>✅ 有界面代码</td><td>需建 Watch 目标编译</td></tr>
+<tr><td>AirPods</td><td>🎧 只能听和收音</td><td>AirPods 不能装 App，当耳机用</td></tr></table>
+<h2>怎么装到 iPhone</h2><div class="card flow"><span class="node">桌面 IPA</span><span class="arr">→</span><span class="node">Sideloadly 签名</span><span class="arr">→</span><span class="node">装进 iPhone</span><span class="arr">→</span><span class="node">设置里信任开发者</span><span class="arr">→</span><span class="node">打开使用</span></div>
+<div class="warn"><b>⚠️ 签名期限：</b>免费 Apple ID 签名 7 天到期，到期前重新签名一次。付费开发者账号可延长。</div>
+<h2>说清楚的限制</h2><div class="warn">iOS 没有公开接口，App <b>不能替换系统通话录音提示音</b>，本产品不改系统文件、不用漏洞。它只做「制作和导出你自己的提示音」。通话里要用，需对方同意录音，再用支持自定义提示音的方式播放。</div>
+<h2>电脑生成提示音工具</h2><div class="card"><code>python3 tools/make_beep.py --freq 880 --seconds 0.4 --out beep.wav</code><p>freq 是音调高低，seconds 是时长。数字越大声音越尖。</p></div>
+<h2>常见问题</h2><div class="card"><ul>
+<li><b>点录制没反应？</b>去 iPhone 设置 → 隐私 → 麦克风，允许 CustomBeep。</li>
+<li><b>装不上？</b>IPA 未签名不能直接装，必须先 Sideloadly 签名。</li>
+<li><b>7 天后打不开？</b>免费签名到期，重新签名装一次。</li>
+<li><b>录的文件在哪？</b>App 里点「导出 / 分享」，存到「文件」。</li></ul></div>
+<div class="ok"><b>✅ 一句话：</b>CustomBeep 是做你自己提示音的工具，提示音保留、对方听得到，合规使用。</div>
+</div></body></html>
